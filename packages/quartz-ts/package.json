@@ -5,6 +5,11 @@
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "bin": {
+    "quartz-ts": "./dist/cli/index.js",
+    "qz": "./dist/cli/index.js",
+    "qzts": "./dist/cli/index.js"
+  },
   "files": [
     "dist",
     "README.md",
