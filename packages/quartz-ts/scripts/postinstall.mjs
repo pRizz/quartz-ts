@@ -7,12 +7,24 @@ function isEnabled(value) {
   return value === "1" || value === "true";
 }
 
-const shouldSkip =
-  isEnabled(process.env[SKIP_POSTINSTALL_ENV]) || isEnabled(process.env[SKIP_NATIVE_ENV]);
+function resolveBypassReason(env) {
+  if (isEnabled(env[SKIP_POSTINSTALL_ENV])) {
+    return SKIP_POSTINSTALL_ENV;
+  }
+
+  if (isEnabled(env[SKIP_NATIVE_ENV])) {
+    return SKIP_NATIVE_ENV;
+  }
+
+  return null;
+}
+
+const bypassReason = resolveBypassReason(process.env);
+const shouldSkip = bypassReason !== null;
 
 if (shouldSkip) {
   console.log(
-    `[quartz-ts postinstall] bypass active via env (${SKIP_POSTINSTALL_ENV} or ${SKIP_NATIVE_ENV}); skipping checks.`,
+    `[quartz-ts postinstall] bypass active via env (${bypassReason}); skipping checks.`,
   );
   process.exit(0);
 }
