@@ -7,6 +7,7 @@ export function createCli(): Command {
   program
     .name("quartz-ts")
     .description("macOS Quartz/CoreGraphics automation toolkit")
+    .helpOption("-h, --help", "display help information")
     .version("0.1.0");
 
   return program;
@@ -14,6 +15,10 @@ export function createCli(): Command {
 
 function runCli(argv = process.argv): void {
   const program = createCli();
+  if (argv.length <= 2) {
+    program.outputHelp();
+    return;
+  }
   program.parse(argv);
 }
 
