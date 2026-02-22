@@ -1,0 +1,10 @@
+{
+  "name": "@quartz-ts/native",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Native workspace package for quartz-ts",
+  "scripts": {
+    "build": "echo 'native build not wired yet'",
+    "clean": "echo 'native clean not wired yet'"
+  }
+}

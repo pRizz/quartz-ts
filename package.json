@@ -1,0 +1,14 @@
+{
+  "name": "quartz-ts-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Workspace for quartz-ts native and TypeScript packages",
+  "workspaces": [
+    "packages/*",
+    "native"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace quartz-ts",
+    "typecheck": "npm run typecheck --workspace quartz-ts"
+  }
+}
