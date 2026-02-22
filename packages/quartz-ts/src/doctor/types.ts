@@ -37,6 +37,23 @@ export interface DoctorRunOptions {
   json?: boolean;
 }
 
+export interface DoctorJsonSchema {
+  schemaVersion: string;
+  generatedAt: string;
+  summary: DoctorRunResult["summary"];
+  checks: Array<{
+    id: DoctorCheckId;
+    title: string;
+    status: DoctorCheckStatus;
+    severity: DoctorSeverity;
+    blocking: boolean;
+    summary: string;
+    observed?: string;
+    remediation: string[];
+    details?: string;
+  }>;
+}
+
 export interface DoctorRunResult {
   checks: ClassifiedDoctorCheck[];
   exitCode: number;
