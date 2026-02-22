@@ -12,7 +12,7 @@ This roadmap takes quartz-ts from project scaffolding to a production-grade macO
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: DX and Packaging Foundation** - Establish doctor diagnostics and package binary scaffolding.
+- [x] **Phase 1: DX and Packaging Foundation** - Establish doctor diagnostics and package binary scaffolding.
 - [ ] **Phase 2: Permissions and Error Contracts** - Implement permission checks/requests and structured error taxonomy.
 - [ ] **Phase 3: Native ABI and Lifecycle Core** - Build stable C ABI handles/state machine and source-build baseline.
 - [ ] **Phase 4: Mouse Input Engine** - Deliver deterministic mouse synthesis primitives.
@@ -35,10 +35,10 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 4 plans
 
 Plans:
-- [ ] 01-01: Create monorepo/package scaffolding for native + TS layers and CLI entrypoints.
-- [ ] 01-02: Implement baseline doctor probes (Node/macOS/CLT/clang/SDK/Python).
-- [ ] 01-03: Add diagnostic formatter for human vs verbose output modes.
-- [ ] 01-04: Wire npm scripts/install hooks for early prerequisite checks.
+- [x] 01-01: Create monorepo/package scaffolding for native + TS layers and CLI entrypoints.
+- [x] 01-02: Implement baseline doctor probes (Node/macOS/CLT/clang/SDK/Python).
+- [x] 01-03: Add diagnostic formatter for human vs verbose output modes.
+- [x] 01-04: Wire npm scripts/install hooks for early prerequisite checks.
 
 ### Phase 2: Permissions and Error Contracts
 **Goal**: Deliver first-class permission handling and unified structured errors.
@@ -174,7 +174,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. DX and Packaging Foundation | 0/4 | Not started | - |
+| 1. DX and Packaging Foundation | 4/4 | Complete | 2026-02-22 |
 | 2. Permissions and Error Contracts | 0/4 | Not started | - |
 | 3. Native ABI and Lifecycle Core | 0/4 | Not started | - |
 | 4. Mouse Input Engine | 0/4 | Not started | - |

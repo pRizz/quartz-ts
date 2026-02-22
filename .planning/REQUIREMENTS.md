@@ -50,7 +50,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### CLI Surface
 
-- [ ] **CLI-01**: `quartz-ts` package installs binaries `quartz-ts`, `qz`, and `qzts`.
+- [x] **CLI-01**: `quartz-ts` package installs binaries `quartz-ts`, `qz`, and `qzts`.
 - [ ] **CLI-02**: CLI `mouse` command group covers move, click, drag, and scroll.
 - [ ] **CLI-03**: CLI `keyboard` command group covers keydown, keyup, type, and modifiers.
 - [ ] **CLI-04**: CLI `tap` command group covers listen/start/stop with optional filters and stream output modes.
@@ -61,8 +61,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **BUILD-01**: Native addon builds from source during install without prebuilt binaries.
 - [ ] **BUILD-02**: Build failures report missing prerequisites with direct remediation steps.
-- [ ] **BUILD-03**: `doctor` checks toolchain prerequisites (Node version, Xcode CLT/clang, SDK visibility, Python) and reports compatibility status.
-- [ ] **BUILD-04**: Build and doctor output support concise default mode and verbose diagnostic mode.
+- [x] **BUILD-03**: `doctor` checks toolchain prerequisites (Node version, Xcode CLT/clang, SDK visibility, Python) and reports compatibility status.
+- [x] **BUILD-04**: Build and doctor output support concise default mode and verbose diagnostic mode.
 
 ### Quality and Documentation
 
@@ -130,7 +130,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | API-02 | Phase 3 | Pending |
 | API-03 | Phase 8 | Pending |
 | API-04 | Phase 2 | Pending |
-| CLI-01 | Phase 1 | Pending |
+| CLI-01 | Phase 1 | Complete |
 | CLI-02 | Phase 8 | Pending |
 | CLI-03 | Phase 8 | Pending |
 | CLI-04 | Phase 8 | Pending |
@@ -138,8 +138,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CLI-06 | Phase 8 | Pending |
 | BUILD-01 | Phase 3 | Pending |
 | BUILD-02 | Phase 9 | Pending |
-| BUILD-03 | Phase 1 | Pending |
-| BUILD-04 | Phase 1 | Pending |
+| BUILD-03 | Phase 1 | Complete |
+| BUILD-04 | Phase 1 | Complete |
 | QUAL-01 | Phase 9 | Pending |
 | QUAL-02 | Phase 9 | Pending |
 | QUAL-03 | Phase 9 | Pending |
@@ -152,4 +152,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-21*
-*Last updated: 2026-02-21 after roadmap traceability mapping*
+*Last updated: 2026-02-22 after Phase 1 completion*
