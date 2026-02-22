@@ -104,52 +104,52 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PERM-01 | TBD | Pending |
-| PERM-02 | TBD | Pending |
-| PERM-03 | TBD | Pending |
-| PERM-04 | TBD | Pending |
-| PERM-05 | TBD | Pending |
-| PERM-06 | TBD | Pending |
-| MOUSE-01 | TBD | Pending |
-| MOUSE-02 | TBD | Pending |
-| MOUSE-03 | TBD | Pending |
-| MOUSE-04 | TBD | Pending |
-| MOUSE-05 | TBD | Pending |
-| KEYB-01 | TBD | Pending |
-| KEYB-02 | TBD | Pending |
-| KEYB-03 | TBD | Pending |
-| KEYB-04 | TBD | Pending |
-| KEYB-05 | TBD | Pending |
-| TAP-01 | TBD | Pending |
-| TAP-02 | TBD | Pending |
-| TAP-03 | TBD | Pending |
-| TAP-04 | TBD | Pending |
-| TAP-05 | TBD | Pending |
-| TAP-06 | TBD | Pending |
-| API-01 | TBD | Pending |
-| API-02 | TBD | Pending |
-| API-03 | TBD | Pending |
-| API-04 | TBD | Pending |
-| CLI-01 | TBD | Pending |
-| CLI-02 | TBD | Pending |
-| CLI-03 | TBD | Pending |
-| CLI-04 | TBD | Pending |
-| CLI-05 | TBD | Pending |
-| CLI-06 | TBD | Pending |
-| BUILD-01 | TBD | Pending |
-| BUILD-02 | TBD | Pending |
-| BUILD-03 | TBD | Pending |
-| BUILD-04 | TBD | Pending |
-| QUAL-01 | TBD | Pending |
-| QUAL-02 | TBD | Pending |
-| QUAL-03 | TBD | Pending |
-| QUAL-04 | TBD | Pending |
+| PERM-01 | Phase 2 | Pending |
+| PERM-02 | Phase 2 | Pending |
+| PERM-03 | Phase 2 | Pending |
+| PERM-04 | Phase 2 | Pending |
+| PERM-05 | Phase 2 | Pending |
+| PERM-06 | Phase 2 | Pending |
+| MOUSE-01 | Phase 4 | Pending |
+| MOUSE-02 | Phase 4 | Pending |
+| MOUSE-03 | Phase 4 | Pending |
+| MOUSE-04 | Phase 4 | Pending |
+| MOUSE-05 | Phase 4 | Pending |
+| KEYB-01 | Phase 5 | Pending |
+| KEYB-02 | Phase 5 | Pending |
+| KEYB-03 | Phase 5 | Pending |
+| KEYB-04 | Phase 5 | Pending |
+| KEYB-05 | Phase 5 | Pending |
+| TAP-01 | Phase 6 | Pending |
+| TAP-02 | Phase 6 | Pending |
+| TAP-03 | Phase 6 | Pending |
+| TAP-04 | Phase 7 | Pending |
+| TAP-05 | Phase 6 | Pending |
+| TAP-06 | Phase 7 | Pending |
+| API-01 | Phase 3 | Pending |
+| API-02 | Phase 3 | Pending |
+| API-03 | Phase 8 | Pending |
+| API-04 | Phase 2 | Pending |
+| CLI-01 | Phase 1 | Pending |
+| CLI-02 | Phase 8 | Pending |
+| CLI-03 | Phase 8 | Pending |
+| CLI-04 | Phase 8 | Pending |
+| CLI-05 | Phase 8 | Pending |
+| CLI-06 | Phase 8 | Pending |
+| BUILD-01 | Phase 3 | Pending |
+| BUILD-02 | Phase 9 | Pending |
+| BUILD-03 | Phase 1 | Pending |
+| BUILD-04 | Phase 1 | Pending |
+| QUAL-01 | Phase 9 | Pending |
+| QUAL-02 | Phase 9 | Pending |
+| QUAL-03 | Phase 9 | Pending |
+| QUAL-04 | Phase 9 | Pending |
 
 **Coverage:**
 - v1 requirements: 40 total
-- Mapped to phases: 0
-- Unmapped: 40
+- Mapped to phases: 40
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-21*
-*Last updated: 2026-02-21 after initial definition draft*
+*Last updated: 2026-02-21 after roadmap traceability mapping*
