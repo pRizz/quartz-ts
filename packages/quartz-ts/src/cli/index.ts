@@ -4,6 +4,7 @@ import process from "node:process";
 
 import { Command } from "commander";
 import { runDoctorCommand } from "./commands/doctor.js";
+import { registerPermissionsCommand } from "./commands/permissions.js";
 import type { DoctorCliFlags, GlobalCliFlags } from "./flags.js";
 import { resolveJsonMode } from "./flags.js";
 
@@ -37,6 +38,7 @@ export function createCli(): Command {
     .version("0.1.0");
 
   registerDoctorCommand(program);
+  registerPermissionsCommand(program);
 
   return program;
 }
