@@ -9,12 +9,12 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Permissions
 
-- [ ] **PERM-01**: Developer can check event-post permission status from library and CLI.
-- [ ] **PERM-02**: Developer can check event-listen permission status from library and CLI.
-- [ ] **PERM-03**: Developer can check Accessibility trust status from library and CLI.
-- [ ] **PERM-04**: Developer can request event-post and event-listen permissions where macOS supports prompting.
-- [ ] **PERM-05**: Developer can trigger Accessibility trust prompt guidance and receive exact manual System Settings path when manual action is required.
-- [ ] **PERM-06**: Permission failures return structured diagnostics with actionable next steps (human and JSON).
+- [x] **PERM-01**: Developer can check event-post permission status from library and CLI.
+- [x] **PERM-02**: Developer can check event-listen permission status from library and CLI.
+- [x] **PERM-03**: Developer can check Accessibility trust status from library and CLI.
+- [x] **PERM-04**: Developer can request event-post and event-listen permissions where macOS supports prompting.
+- [x] **PERM-05**: Developer can trigger Accessibility trust prompt guidance and receive exact manual System Settings path when manual action is required.
+- [x] **PERM-06**: Permission failures return structured diagnostics with actionable next steps (human and JSON).
 
 ### Mouse Input
 
@@ -46,7 +46,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **API-01**: Native public headers expose opaque handles only and explicit lifecycle functions (`create/start/stop/destroy`).
 - [ ] **API-02**: Invalid lifecycle transitions return explicit typed errors instead of undefined behavior.
 - [ ] **API-03**: TypeScript tap/session API makes illegal states unrepresentable (configured vs running vs stopped types).
-- [ ] **API-04**: Error taxonomy includes permission denied/not determined, unsupported OS, invalid state transition, tap disabled, and build/doctor failures.
+- [x] **API-04**: Error taxonomy includes permission denied/not determined, unsupported OS, invalid state transition, tap disabled, and build/doctor failures.
 
 ### CLI Surface
 
@@ -104,12 +104,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PERM-01 | Phase 2 | Pending |
-| PERM-02 | Phase 2 | Pending |
-| PERM-03 | Phase 2 | Pending |
-| PERM-04 | Phase 2 | Pending |
-| PERM-05 | Phase 2 | Pending |
-| PERM-06 | Phase 2 | Pending |
+| PERM-01 | Phase 2 | Complete |
+| PERM-02 | Phase 2 | Complete |
+| PERM-03 | Phase 2 | Complete |
+| PERM-04 | Phase 2 | Complete |
+| PERM-05 | Phase 2 | Complete |
+| PERM-06 | Phase 2 | Complete |
 | MOUSE-01 | Phase 4 | Pending |
 | MOUSE-02 | Phase 4 | Pending |
 | MOUSE-03 | Phase 4 | Pending |
@@ -129,7 +129,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | API-01 | Phase 3 | Pending |
 | API-02 | Phase 3 | Pending |
 | API-03 | Phase 8 | Pending |
-| API-04 | Phase 2 | Pending |
+| API-04 | Phase 2 | Complete |
 | CLI-01 | Phase 1 | Complete |
 | CLI-02 | Phase 8 | Pending |
 | CLI-03 | Phase 8 | Pending |
@@ -152,4 +152,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-21*
-*Last updated: 2026-02-22 after Phase 1 completion*
+*Last updated: 2026-02-23 after Phase 2 completion*

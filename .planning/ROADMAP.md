@@ -13,7 +13,7 @@ This roadmap takes quartz-ts from project scaffolding to a production-grade macO
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: DX and Packaging Foundation** - Establish doctor diagnostics and package binary scaffolding.
-- [ ] **Phase 2: Permissions and Error Contracts** - Implement permission checks/requests and structured error taxonomy.
+- [x] **Phase 2: Permissions and Error Contracts** - Implement permission checks/requests and structured error taxonomy.
 - [ ] **Phase 3: Native ABI and Lifecycle Core** - Build stable C ABI handles/state machine and source-build baseline.
 - [ ] **Phase 4: Mouse Input Engine** - Deliver deterministic mouse synthesis primitives.
 - [ ] **Phase 5: Keyboard Input Engine** - Deliver deterministic keycode/modifier/unicode typing primitives.
@@ -51,10 +51,10 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 02-01: Implement native permission probes and request helpers.
-- [ ] 02-02: Define canonical error code taxonomy and native status mapping.
-- [ ] 02-03: Expose permission APIs in TS layer and CLI permissions subcommands.
-- [ ] 02-04: Add diagnostics/help text for System Settings navigation and recovery actions.
+- [x] 02-01: Implement native permission probes and request helpers.
+- [x] 02-02: Define canonical error code taxonomy and native status mapping.
+- [x] 02-03: Expose permission APIs in TS layer and CLI permissions subcommands.
+- [x] 02-04: Add diagnostics/help text for System Settings navigation and recovery actions.
 
 ### Phase 3: Native ABI and Lifecycle Core
 **Goal**: Establish stable C ABI and strict lifecycle enforcement for native handles.
@@ -175,7 +175,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. DX and Packaging Foundation | 4/4 | Complete | 2026-02-22 |
-| 2. Permissions and Error Contracts | 0/4 | Not started | - |
+| 2. Permissions and Error Contracts | 4/4 | Complete | 2026-02-23 |
 | 3. Native ABI and Lifecycle Core | 0/4 | Not started | - |
 | 4. Mouse Input Engine | 0/4 | Not started | - |
 | 5. Keyboard Input Engine | 0/4 | Not started | - |

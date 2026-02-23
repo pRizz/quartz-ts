@@ -5,33 +5,34 @@
 See: .planning/PROJECT.md (updated 2026-02-21)
 
 **Core value:** Developers can depend on quartz-ts from another TypeScript app or CLI and get an ergonomic, hard-to-misuse API for reliable mouse and keyboard interaction on macOS.
-**Current focus:** Phase 2 - Permissions and Error Contracts
+**Current focus:** Phase 3 - Native ABI and Lifecycle Core
 
 ## Current Position
 
-Phase: 2 of 9 (Permissions and Error Contracts)
+Phase: 3 of 9 (Native ABI and Lifecycle Core)
 Plan: 0 of 4 in current phase
-Status: Ready for planning
-Last activity: 2026-02-22 — captured Phase 2 context decisions
+Status: Ready for discussion/planning
+Last activity: 2026-02-23 — completed Phase 2 execution and verification
 
-Progress: [█░░░░░░░░░] 11%
+Progress: [██░░░░░░░░] 22%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 4.5 min
-- Total execution time: 0.3 hours
+- Total plans completed: 8
+- Average duration: 5.0 min
+- Total execution time: 0.7 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. DX and Packaging Foundation | 4 | 18 min | 4.5 min |
+| 2. Permissions and Error Contracts | 4 | 22 min | 5.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 2m, 4m, 4m, 8m
-- Trend: Stable
+- Last 5 plans: 8m, 14m, 3m, 2m, 3m
+- Trend: Improving after one complex native setup plan
 
 *Updated after each plan completion*
 
@@ -51,6 +52,7 @@ Recent decisions affecting current work:
 - [Phase 2]: Permission states are canonicalized as `granted/denied/not_determined/restricted/unavailable`, with both per-permission and aggregate readiness outputs.
 - [Phase 2]: CLI permissions UX uses `permissions check|request|diagnose`, verbose human guidance by default, and global/per-command JSON support.
 - [Phase 2]: Error contracts use hierarchical codes with a single canonical model shared by TS and CLI, including raw context for unknown native failures.
+- [Phase 2]: Diagnose output now includes likely causes, remediation checklists, and exact System Settings navigation for each permission domain.
 
 ### Pending Todos
 
@@ -62,6 +64,6 @@ None.
 
 ## Session Continuity
 
-**Last session:** 2026-02-22T23:47:58Z
-**Stopped at:** Phase 2 context gathered
-**Resume file:** .planning/phases/02-permissions-and-error-contracts/02-CONTEXT.md
+**Last session:** 2026-02-23T00:29:54Z
+**Stopped at:** Phase 2 completed and verified (ready for Phase 3 discussion)
+**Resume file:** .planning/ROADMAP.md
