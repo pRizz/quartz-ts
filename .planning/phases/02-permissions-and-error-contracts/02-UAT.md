@@ -60,4 +60,4 @@ skipped: 0
 ## Gaps
 
 - [P1] Library import side-effect: package root import currently executes CLI help output (`src/cli/index.ts` runs `runCli()` on module import), polluting API usage and script output.
-- Fix plan prepared: `.planning/phases/02-permissions-and-error-contracts/02-05-PLAN.md` (`gap_closure: true`).
+- Resolution: fixed in `02-05` (explicit CLI entrypoint + `smoke-api-import` pre-commit guard), verified in `.planning/phases/02-permissions-and-error-contracts/02-VERIFICATION.md`.

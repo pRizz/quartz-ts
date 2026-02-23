@@ -12,15 +12,15 @@ See: .planning/PROJECT.md (updated 2026-02-21)
 Phase: 3 of 9 (Native ABI and Lifecycle Core)
 Plan: 0 of 4 in current phase
 Status: Ready for discussion/planning
-Last activity: 2026-02-23 — completed Phase 2 execution and verification
+Last activity: 2026-02-23 — completed Phase 2 gap closure and re-verification
 
 Progress: [██░░░░░░░░] 22%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
-- Average duration: 5.0 min
+- Total plans completed: 9
+- Average duration: 4.8 min
 - Total execution time: 0.7 hours
 
 **By Phase:**
@@ -28,11 +28,11 @@ Progress: [██░░░░░░░░] 22%
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. DX and Packaging Foundation | 4 | 18 min | 4.5 min |
-| 2. Permissions and Error Contracts | 4 | 22 min | 5.5 min |
+| 2. Permissions and Error Contracts | 5 | 25 min | 5.0 min |
 
 **Recent Trend:**
-- Last 5 plans: 8m, 14m, 3m, 2m, 3m
-- Trend: Improving after one complex native setup plan
+- Last 5 plans: 14m, 3m, 2m, 3m, 3m
+- Trend: Stable with successful gap closure throughput
 
 *Updated after each plan completion*
 
@@ -53,6 +53,7 @@ Recent decisions affecting current work:
 - [Phase 2]: CLI permissions UX uses `permissions check|request|diagnose`, verbose human guidance by default, and global/per-command JSON support.
 - [Phase 2]: Error contracts use hierarchical codes with a single canonical model shared by TS and CLI, including raw context for unknown native failures.
 - [Phase 2]: Diagnose output now includes likely causes, remediation checklists, and exact System Settings navigation for each permission domain.
+- [Phase 2]: CLI runtime is isolated behind an explicit entrypoint; importing `quartz-ts` APIs no longer triggers CLI help output.
 
 ### Pending Todos
 
@@ -64,6 +65,6 @@ None.
 
 ## Session Continuity
 
-**Last session:** 2026-02-23T00:29:54Z
-**Stopped at:** Phase 2 completed and verified (ready for Phase 3 discussion)
+**Last session:** 2026-02-23T01:18:07Z
+**Stopped at:** Phase 2 gap closure executed and re-verified (ready for Phase 3 discussion)
 **Resume file:** .planning/ROADMAP.md

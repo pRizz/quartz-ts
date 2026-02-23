@@ -1,14 +1,14 @@
 ---
 phase: 02-permissions-and-error-contracts
-verified: 2026-02-23T00:29:54Z
+verified: 2026-02-23T01:18:07Z
 status: passed
-score: 9/9 must-haves verified
+score: 10/10 must-haves verified
 ---
 
 # Phase 2: Permissions and Error Contracts Verification Report
 
 **Phase Goal:** Deliver first-class permission handling and unified structured errors.
-**Verified:** 2026-02-23T00:29:54Z
+**Verified:** 2026-02-23T01:18:07Z
 **Status:** passed
 
 ## Goal Achievement
@@ -26,8 +26,9 @@ score: 9/9 must-haves verified
 | 7 | CLI exposes `permissions check|request|diagnose` with global/per-command JSON support | ✓ VERIFIED | `packages/quartz-ts/src/cli/commands/permissions.ts:242`, `packages/quartz-ts/src/cli/commands/permissions.ts:247`, `packages/quartz-ts/src/cli/commands/permissions.ts:257`, `packages/quartz-ts/src/cli/commands/permissions.ts:267`, `packages/quartz-ts/src/cli/commands/permissions.ts:205` |
 | 8 | Exit semantics only hard-fail on probe/internal errors | ✓ VERIFIED | `packages/quartz-ts/src/permissions/service.ts:160`, `packages/quartz-ts/src/cli/commands/permissions.ts:237` |
 | 9 | Diagnose messaging and docs include likely causes, checklist, and exact System Settings paths | ✓ VERIFIED | `packages/quartz-ts/src/permissions/diagnose.ts:53`, `packages/quartz-ts/src/permissions/messages/system-settings.ts:15`, `packages/quartz-ts/src/permissions/messages/remediation.ts:117`, `docs/permissions.md:39`, `docs/troubleshooting/permissions.md:31` |
+| 10 | Library root imports are side-effect free and no longer trigger CLI usage/help output | ✓ VERIFIED | `packages/quartz-ts/src/cli/index.ts:44`, `packages/quartz-ts/src/cli/entrypoint.ts:5`, `justfile:79` (`smoke-api-import`) |
 
-**Score:** 9/9 truths verified
+**Score:** 10/10 truths verified
 
 ### Required Artifacts
 
@@ -40,8 +41,10 @@ score: 9/9 must-haves verified
 | `packages/quartz-ts/src/permissions/diagnose.ts` | actionable diagnose report assembly | ✓ EXISTS + SUBSTANTIVE | Produces summary + per-domain diagnostics payload |
 | `docs/permissions.md` | permissions command/API reference | ✓ EXISTS + SUBSTANTIVE | Covers statuses, commands, navigation, and exit policy |
 | `docs/troubleshooting/permissions.md` | remediation runbook | ✓ EXISTS + SUBSTANTIVE | Covers `not_determined/denied/restricted/unavailable` flows |
+| `packages/quartz-ts/src/cli/entrypoint.ts` | explicit runtime invocation boundary | ✓ EXISTS + SUBSTANTIVE | CLI execution moved out of import path |
+| `justfile` | import side-effect smoke guard in commit gate | ✓ EXISTS + SUBSTANTIVE | `smoke-api-import` runs in `pre-commit` |
 
-**Artifacts:** 7/7 verified
+**Artifacts:** 9/9 verified
 
 ### Runtime Command Verification
 
@@ -50,6 +53,7 @@ score: 9/9 must-haves verified
 | `just cli permissions --help` | ✓ command surface lists `check`, `request`, `diagnose` |
 | `just cli permissions check --json` | ✓ returns schema payload with per-domain statuses, aggregate readiness, and error array |
 | `just cli permissions diagnose --json` | ✓ returns diagnose payload with likely/checklist/next/System Settings sections |
+| `just smoke-api-import` | ✓ validates API import output and fails if CLI usage text appears |
 
 ## Requirements Coverage
 
@@ -75,15 +79,15 @@ None.
 
 ## Gaps Summary
 
-**No gaps found.** Phase goal achieved. Ready to proceed.
+**No gaps found.** Phase goal achieved. UAT gap closure validated.
 
 ## Verification Metadata
 
-**Verification approach:** Goal-backward verification from ROADMAP Phase 2 success criteria and plan must-haves.
-**Automated checks:** 14+ static evidence checks (`rg`), 3 command-level runtime checks.
+**Verification approach:** Goal-backward verification from ROADMAP Phase 2 success criteria and gap-closure must-haves.
+**Automated checks:** static evidence checks (`rg`) plus runtime CLI/import smoke commands.
 **Human checks required:** 0.
-**Total verification time:** 10 minutes.
+**Total verification time:** 8 minutes.
 
 ---
-*Verified: 2026-02-23T00:29:54Z*
+*Verified: 2026-02-23T01:18:07Z*
 *Verifier: Codex (orchestrated execution)*

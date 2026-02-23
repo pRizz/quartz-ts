@@ -48,13 +48,14 @@ Plans:
   1. Library and CLI can preflight Accessibility, event-post, and event-listen permissions.
   2. Request flows attempt prompts where possible and return deterministic guidance when manual steps are required.
   3. Permission and platform errors are emitted as structured, typed contracts in both human and JSON forms.
-**Plans**: 4 plans
+**Plans**: 5 plans
 
 Plans:
 - [x] 02-01: Implement native permission probes and request helpers.
 - [x] 02-02: Define canonical error code taxonomy and native status mapping.
 - [x] 02-03: Expose permission APIs in TS layer and CLI permissions subcommands.
 - [x] 02-04: Add diagnostics/help text for System Settings navigation and recovery actions.
+- [x] 02-05: Close UAT gap by removing CLI import side-effects and adding regression smoke guard.
 
 ### Phase 3: Native ABI and Lifecycle Core
 **Goal**: Establish stable C ABI and strict lifecycle enforcement for native handles.
@@ -175,7 +176,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. DX and Packaging Foundation | 4/4 | Complete | 2026-02-22 |
-| 2. Permissions and Error Contracts | 4/4 | Complete | 2026-02-23 |
+| 2. Permissions and Error Contracts | 5/5 | Complete | 2026-02-23 |
 | 3. Native ABI and Lifecycle Core | 0/4 | Not started | - |
 | 4. Mouse Input Engine | 0/4 | Not started | - |
 | 5. Keyboard Input Engine | 0/4 | Not started | - |
