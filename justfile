@@ -75,6 +75,10 @@ smoke-cli:
 	node packages/quartz-ts/dist/cli/entrypoint.js --help > /dev/null
 	node packages/quartz-ts/dist/cli/entrypoint.js doctor --help > /dev/null
 
+# Ensure library import is side-effect free (no CLI usage output on import).
+smoke-api-import:
+	OUTPUT="$(node --input-type=module -e 'import { createPermissionsService } from "./packages/quartz-ts/dist/index.js"; const report = createPermissionsService().check(); console.log(JSON.stringify({ operation: report.operation, permissions: Object.keys(report.permissions) }));')" && echo "$OUTPUT" | rg -q '"operation":"check"' && ! echo "$OUTPUT" | rg -q "Usage: quartz-ts"
+
 # Ensure package can be packed with expected files.
 pack-check:
 	npm pack --dry-run --workspace quartz-ts > /dev/null
@@ -84,5 +88,5 @@ smoke-postinstall:
 	node packages/quartz-ts/scripts/postinstall.mjs > /dev/null
 
 # Commit gate: compile checks + packaging + runtime smoke checks.
-pre-commit: check smoke-cli pack-check smoke-postinstall
+pre-commit: check smoke-cli smoke-api-import pack-check smoke-postinstall
 	@echo "quartz-ts: pre-commit checks passed"
