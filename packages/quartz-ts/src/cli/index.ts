@@ -1,5 +1,3 @@
-#!/usr/bin/env node
-
 import process from "node:process";
 
 import { Command } from "commander";
@@ -43,7 +41,7 @@ export function createCli(): Command {
   return program;
 }
 
-function runCli(argv = process.argv): void {
+export function runCli(argv = process.argv): void {
   const program = createCli();
   if (argv.length <= 2) {
     program.outputHelp();
@@ -51,5 +49,3 @@ function runCli(argv = process.argv): void {
   }
   program.parse(argv);
 }
-
-runCli();
