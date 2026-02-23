@@ -2,6 +2,8 @@ import process from "node:process";
 
 import { Command } from "commander";
 import type { QuartzTsError } from "../../errors/types.js";
+import { buildPermissionDiagnoseReport, type PermissionDiagnoseReport } from "../../permissions/diagnose.js";
+import { buildPermissionRemediationGuide } from "../../permissions/messages/remediation.js";
 import {
   createPermissionsService,
   permissionReportHasFatalErrors,
@@ -94,11 +96,21 @@ function renderPermissionReportHuman(
 
   for (const permission of PERMISSION_DOMAINS) {
     const result = report.permissions[permission];
+    const guide = buildPermissionRemediationGuide(permission, result.status);
+
     lines.push(`  - ${PERMISSION_LABEL[permission]}: ${result.status}`);
     lines.push(`    code: ${result.diagnostic.code}`);
+    lines.push(`    System Settings: ${guide.systemSettings.navigationPath}`);
     lines.push(
       `    request_attempted: ${result.requestAttempted ? "true" : "false"}; prompt_attempted: ${result.promptAttempted ? "true" : "false"}`,
     );
+
+    if (guide.likely.length > 0) {
+      lines.push("    likely causes:");
+      for (const item of guide.likely) {
+        lines.push(`      - ${item}`);
+      }
+    }
 
     if (result.diagnostic.remediation.length > 0) {
       lines.push("    remediation:");
@@ -127,6 +139,65 @@ function renderPermissionReportHuman(
   return lines.join("\n");
 }
 
+function renderDiagnoseHuman(report: PermissionDiagnoseReport): string {
+  const lines: string[] = [
+    "quartz-ts permissions diagnose",
+    "",
+    `Summary: ${report.summary.message}`,
+    `Aggregate readiness: ${report.aggregate.ready ? "ready" : "not ready"}`,
+    `Granted permissions: ${report.aggregate.grantedCount}/${report.aggregate.total}`,
+    `Probe/internal failures: ${report.aggregate.hasProbeFailures ? "yes" : "no"}`,
+    "",
+    "Diagnostics:",
+  ];
+
+  for (const permission of PERMISSION_DOMAINS) {
+    const entry = report.permissions[permission];
+    lines.push(`  - ${PERMISSION_LABEL[permission]}: ${entry.status}`);
+    lines.push(`    code: ${entry.code}`);
+    lines.push(`    System Settings: ${entry.systemSettings.navigationPath}`);
+
+    if (entry.systemSettings.deepLinkHint) {
+      lines.push(`    deep link hint: ${entry.systemSettings.deepLinkHint}`);
+    }
+
+    if (entry.likely.length > 0) {
+      lines.push("    likely causes:");
+      for (const cause of entry.likely) {
+        lines.push(`      - ${cause}`);
+      }
+    }
+
+    if (entry.checklist.length > 0) {
+      lines.push("    checklist:");
+      for (const item of entry.checklist) {
+        lines.push(`      - ${item}`);
+      }
+    }
+
+    if (entry.next.length > 0) {
+      lines.push("    next commands:");
+      for (const command of entry.next) {
+        lines.push(`      - ${command}`);
+      }
+    }
+  }
+
+  if (report.summary.next.length > 0) {
+    lines.push("");
+    lines.push("Overall next commands:");
+    for (const command of report.summary.next) {
+      lines.push(`  - ${command}`);
+    }
+  }
+
+  return lines.join("\n");
+}
+
+function renderDiagnoseJson(report: PermissionDiagnoseReport): string {
+  return JSON.stringify(report, null, 2);
+}
+
 function resolvePermissionsJsonMode(options: PermissionCommandFlags, command: Command): boolean {
   const groupOptions = (command.parent?.opts() as PermissionGroupFlags | undefined) ?? {};
   const globalOptions = (command.parent?.parent?.opts() as GlobalCliFlags | undefined) ?? {};
@@ -153,9 +224,14 @@ function runPermissionCommand(
         ? service.diagnose({ promptUser: options.prompt })
         : service.check({ promptUser: options.prompt });
 
-  const rendered = json
-    ? renderPermissionReportJson(report, { includeRaw })
-    : renderPermissionReportHuman(report, { includeRaw });
+  const rendered =
+    operation === "diagnose"
+      ? json
+        ? renderDiagnoseJson(buildPermissionDiagnoseReport(report))
+        : renderDiagnoseHuman(buildPermissionDiagnoseReport(report))
+      : json
+        ? renderPermissionReportJson(report, { includeRaw })
+        : renderPermissionReportHuman(report, { includeRaw });
 
   console.log(rendered);
   process.exitCode = permissionReportHasFatalErrors(report) ? 1 : 0;
