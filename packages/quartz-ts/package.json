@@ -6,9 +6,9 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
-    "quartz-ts": "./dist/cli/index.js",
-    "qz": "./dist/cli/index.js",
-    "qzts": "./dist/cli/index.js"
+    "quartz-ts": "./dist/cli/entrypoint.js",
+    "qz": "./dist/cli/entrypoint.js",
+    "qzts": "./dist/cli/entrypoint.js"
   },
   "files": [
     "dist",

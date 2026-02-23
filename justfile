@@ -55,7 +55,7 @@ postinstall-skip:
 # Build first, then run CLI from dist to match packaged runtime behavior.
 cli *args:
 	npm run build --workspace quartz-ts
-	node packages/quartz-ts/dist/cli/index.js {{args}}
+	node packages/quartz-ts/dist/cli/entrypoint.js {{args}}
 
 # Shortcut wrapper around `quartz-ts doctor`.
 doctor *args:
@@ -72,8 +72,8 @@ doctor-json-verbose:
 
 # Smoke-test packaged CLI entrypoint after build.
 smoke-cli:
-	node packages/quartz-ts/dist/cli/index.js --help > /dev/null
-	node packages/quartz-ts/dist/cli/index.js doctor --help > /dev/null
+	node packages/quartz-ts/dist/cli/entrypoint.js --help > /dev/null
+	node packages/quartz-ts/dist/cli/entrypoint.js doctor --help > /dev/null
 
 # Ensure package can be packed with expected files.
 pack-check:
