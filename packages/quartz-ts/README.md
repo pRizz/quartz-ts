@@ -4,10 +4,10 @@
 
 ## Status
 
-Phase 1 foundations are in place:
+Phase 2 foundations are in place:
 - Single package exports binaries `quartz-ts`, `qz`, and `qzts`.
 - `doctor` checks runtime and build prerequisites.
-- Install-time postinstall diagnostics are non-blocking and actionable.
+- `permissions` supports `check`, `request`, and `diagnose` with human and JSON output.
 
 ## Platform Requirements
 
@@ -27,16 +27,51 @@ During install, `quartz-ts` runs a postinstall prerequisite check. If blocking r
 ```bash
 quartz-ts --help
 quartz-ts doctor
-quartz-ts doctor --verbose
-quartz-ts doctor --json
-quartz-ts --json doctor
+quartz-ts permissions check
+quartz-ts permissions request
+quartz-ts permissions diagnose
 ```
 
 Aliases are symlinked through the same implementation:
 
 ```bash
-qz doctor
-qzts doctor --verbose
+qz permissions check
+qzts permissions diagnose
+```
+
+## Permissions Workflow
+
+Run in this order when setting up a machine:
+
+1. `quartz-ts permissions check`
+2. `quartz-ts permissions request`
+3. `quartz-ts permissions diagnose`
+
+`diagnose` output includes:
+- likely cause analysis
+- System Settings navigation (`System Settings -> Privacy & Security -> ...`)
+- remediation checklist
+- next command suggestions
+
+JSON output is supported globally and per-command:
+
+```bash
+quartz-ts --json permissions check
+quartz-ts permissions diagnose --json
+```
+
+### TypeScript API example
+
+```ts
+import { createPermissionsService } from "quartz-ts";
+
+const permissions = createPermissionsService();
+const report = permissions.check();
+
+if (!report.aggregate.ready) {
+  const diagnosis = permissions.diagnose();
+  console.log(diagnosis.aggregate);
+}
 ```
 
 ## Install Controls
@@ -68,4 +103,5 @@ Bypass variables skip postinstall checks only; they do not fix prerequisites.
 ## Troubleshooting
 
 - Install and first-run troubleshooting: `docs/troubleshooting/install.md`
-- First deep diagnostic command: `quartz-ts doctor --verbose`
+- Permissions troubleshooting: `docs/troubleshooting/permissions.md`
+- Permission model reference: `docs/permissions.md`
